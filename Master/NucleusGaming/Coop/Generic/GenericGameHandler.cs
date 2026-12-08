@@ -1,4 +1,3 @@
-using Jint.Native;
 using Microsoft.Win32;
 using Newtonsoft.Json;
 using Nucleus.Coop.Forms;
@@ -8,7 +7,6 @@ using Nucleus.Gaming.Coop.Generic;
 using Nucleus.Gaming.Coop.Generic.Cursor;
 using Nucleus.Gaming.Coop.InputManagement;
 using Nucleus.Gaming.Coop.InputManagement.Gamepads;
-using Nucleus.Gaming.Coop.InputManagement.Structs;
 using Nucleus.Gaming.Coop.ProtoInput;
 using Nucleus.Gaming.Forms;
 using Nucleus.Gaming.Platform.PCSpecs;

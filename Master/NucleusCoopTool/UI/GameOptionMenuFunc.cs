@@ -1001,8 +1001,6 @@ namespace Nucleus.Coop.UI
             {
                 if (GameProfile.Loaded)
                 {
-                    //GameProfile.Instance?.Reset();
-                    //GameProfile.Instance?.LoadGameProfile(GameProfile.CurrentProfileId);
                     UI_Interface.ProfilesList.Update_Reload();
                 }
                 else
@@ -1014,9 +1012,6 @@ namespace Nucleus.Coop.UI
                 {
                     Core_Interface.GoToStep(0);
                 }
-
-                //Use GameProfile.UseXinputIndex action to reset the profile/setup screen
-                //GameProfile.UseXinputIndex = menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex;
             }
         }
 
@@ -1039,7 +1034,6 @@ namespace Nucleus.Coop.UI
             {
                 if (GameProfile.Loaded)
                 {
-                    //GameProfile.Instance?.Reset();
                     UI_Interface.ProfilesList.Update_Reload();
                 }
 

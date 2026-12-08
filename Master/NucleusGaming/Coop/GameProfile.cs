@@ -59,7 +59,7 @@ namespace Nucleus.Gaming.Coop
         public static string ModeText => modeText;
         public static bool IsNewProfile => modeText == "New Profile";
 
-
+        
 
         public static IGameHandler I_GameHandler;
 
@@ -256,11 +256,11 @@ namespace Nucleus.Gaming.Coop
 
             set
             {
-                if (value != useXinputIndex)
+                if(value != useXinputIndex)
                 {
                     useXinputIndex = value;
                     OnUseXinputIndexAssignMethodChanged?.Invoke();
-                }
+                }          
             }
         }
 
@@ -300,14 +300,14 @@ namespace Nucleus.Gaming.Coop
 
         private List<PlayerInfo> GetDevicesList()
         {
-            return deviceList;
+            return deviceList;       
         }
 
         public static void InitializeHandlerStartup(UserGameInfo userGameInfo)
         {
             DevicesFunctions.DisposeGamePadTimer();
             I_GameHandler = GameManager.Instance.MakeHandler(userGameInfo);
-            I_GameHandler.Initialize(userGameInfo, CleanClone(Instance), I_GameHandler);
+            I_GameHandler.Initialize(userGameInfo,CleanClone(Instance), I_GameHandler);
         }
 
         private void ListGameProfiles()
@@ -325,7 +325,7 @@ namespace Nucleus.Gaming.Coop
         }
 
         public virtual void Reset()
-        {
+        {            
             SetupScreenControl setupScreen = SetupScreenControl.Instance;
 
             if (setupScreen != null && setupScreen.IsHandleCreated)
@@ -334,7 +334,7 @@ namespace Nucleus.Gaming.Coop
                 setupScreen.Invoke((MethodInvoker)delegate ()
                 {
                     setupScreen.CanPlayUpdated(false, false);
-                });
+                });         
                 //});
             }
 
@@ -373,11 +373,11 @@ namespace Nucleus.Gaming.Coop
             {
                 TotalAssignedPlayers = 0;
 
-                if (SetupScreenControl.Instance != null)
+                if(SetupScreenControl.Instance != null)
                 {
                     BoundsFunctions.RefreshScreens();
                 }
-
+              
                 if (deviceList != null)//Switching profile
                 {
                     foreach (PlayerInfo player in DevicesList)
@@ -390,7 +390,7 @@ namespace Nucleus.Gaming.Coop
                         player.Nickname = null;
                         player.InstanceGuests.Clear();
                         player.CurrentMaxGuests = 0;
-                        if (Current_UserGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress && (player.IsXInput || player.IsSDL2 || player.IsSDL3 || player.IsDInput))
+                        if(Current_UserGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress && (player.IsXInput || player.IsSDL2 || player.IsSDL3 || player.IsDInput))
                         {
                             player.IsInputUsed = false;
                         }
@@ -458,7 +458,7 @@ namespace Nucleus.Gaming.Coop
                     options.Add(opt.Key, opt.Value);
                 }
             }
-
+            
         }
 
         public static void UpdateSharedSettings()
@@ -470,7 +470,7 @@ namespace Nucleus.Gaming.Coop
 
             AudioCustomSettings = int.Parse(App_Audio.Custom) == 1;
             AudioDefaultSettings = audioCustomSettings == false;
-
+            
             UseSplitDiv = App_Layouts.SplitDiv;
             SplitDivColor = App_Layouts.SplitDivColor;
             HideDesktopOnly = App_Layouts.HideOnly;
@@ -485,7 +485,7 @@ namespace Nucleus.Gaming.Coop
             EnableLosslessHook = App_Layouts.LosslessHook;
             MergerResolution = App_Layouts.WindowsMergerRes;
 
-            foreach (var output in App_Audio.Instances_AudioOutput)
+            foreach(var output in App_Audio.Instances_AudioOutput)
             {
                 if (!AudioInstances.Contains(output))
                 {
@@ -515,12 +515,12 @@ namespace Nucleus.Gaming.Coop
                 }
 
                 JToken Joptions = Jprofile["Options"] as JToken;
-
+             
                 int c = Joptions.Count();
 
                 //check if the handler options were updated since the profile creation
                 Dictionary<string, object> tempOptDict = new Dictionary<string, object>();
-
+                
                 if (options.Count == Joptions.Count())
                 {
                     //compare handler options and profile options
@@ -528,7 +528,7 @@ namespace Nucleus.Gaming.Coop
                     {
                         bool exists = options.ContainsKey(Jopt.Name);
 
-                        if (exists)
+                        if(exists)
                         {
                             tempOptDict.Add((string)Jopt.Name, Jopt.Value.ToString());
                         }
@@ -538,10 +538,10 @@ namespace Nucleus.Gaming.Coop
                         }
                     }
 
-                    if (!fallbackToUIOptionScreen)
+                    if(!fallbackToUIOptionScreen)
                     {
-                        options = tempOptDict;// new Dictionary<string, object>();
-                    }
+                        options = tempOptDict ;// new Dictionary<string, object>();
+                    }            
                 }
                 else
                 {
@@ -1276,7 +1276,7 @@ namespace Nucleus.Gaming.Coop
                 {
                     awaitedProfilePlayer = ProfilePlayersList[TotalAssignedPlayers];
                     return;
-                }
+                }            
             }
 
             if (showError)
@@ -1319,7 +1319,7 @@ namespace Nucleus.Gaming.Coop
                     scr.Item1.Type = UserScreenType.FullScreen;
                     return;
                 }
-
+                              
                 if (Instance.DevicesList.All(lpp => lpp.MonitorBounds != TranslateBounds(profilePlayer, scr.Item1).Item1) &&
                     ProfilePlayersList.FindIndex(pp => pp == profilePlayer) == AssignedDevices.Count)//avoid to add player in the same bounds                                                                                                                           // ProfilePlayersList.FindIndex(pp => pp == profilePlayer) == AssignedDevices.Count)//make sure to insert player like saved in the game profile
                 {
@@ -1613,16 +1613,16 @@ namespace Nucleus.Gaming.Coop
             //DInput/XInput/SDL2 using GamepadGuid(do not follow gamepad api indexes)
             if ((player.IsXInput || player.IsDInput || player.IsSDL2 || player.IsSDL3) && !skipGuid && !useXinputIndex)
             {
-                if (!Current_UserGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress)
+                if(!Current_UserGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress)
                 {
                     profilePlayer = ProfilePlayersList.Where(pl => (pl.IsDInput || pl.IsXInput || pl.IsSDL2 || pl.IsSDL3) && (pl.GamepadGuid == player.GamepadGuid)).FirstOrDefault();
                 }
-                else if (player.IsInputUsed && (awaitedProfilePlayer.IsXInput || awaitedProfilePlayer.IsSDL2 || awaitedProfilePlayer.IsSDL3 || awaitedProfilePlayer.IsDInput))
+                else if(player.IsInputUsed && (awaitedProfilePlayer.IsXInput || awaitedProfilePlayer.IsSDL2 || awaitedProfilePlayer.IsSDL3 || awaitedProfilePlayer.IsDInput))
                 {
                     profilePlayer = awaitedProfilePlayer;
                     SetProfilePlayerScreenLayout();
                     return profilePlayer;
-                }
+                }      
             }
 
             //single k&m 
@@ -1804,7 +1804,7 @@ namespace Nucleus.Gaming.Coop
                 deviceList = AssignedDevices,
                 screens = profile.screens,
             };
-
+     
             //Clear profile screens subBounds
             nprof.screens.AsParallel().ForAll(i => i.SubScreensBounds.Clear());
 
@@ -1856,7 +1856,7 @@ namespace Nucleus.Gaming.Coop
             player.Nickname = getIdFromProfile ? ProfilePlayersList[playerIndex].Nickname :
                              PlayersIdentityCache.GetNicknameAt(playerIndex);
 
-            if (getIdFromProfile)//updated if the og host has not been found
+            if(getIdFromProfile)//updated if the og host has not been found
             {
                 player.CurrentMaxGuests = ProfilePlayersList[playerIndex].CurrentMaxGuests;
                 player.GuestsGuid = ProfilePlayersList[playerIndex].GuestsGuid;
@@ -1867,7 +1867,7 @@ namespace Nucleus.Gaming.Coop
             if (getIdFromProfile)//get profile value
             {
                 if (Current_GenericGamInfo.UseHandlerSteamIds)//get custom handler value anyway if Game.UseHandlerSteamIds 
-                {
+                {                
                     steamID = Current_GenericGamInfo.PlayerSteamIDs[playerIndex];
                 }
                 else
@@ -1875,7 +1875,7 @@ namespace Nucleus.Gaming.Coop
                     steamID = ProfilePlayersList[playerIndex].SteamID.ToString();
                 }
             }
-            else if (Current_GenericGamInfo.UseHandlerSteamIds)//get custom handler value if Game.UseHandlerSteamIds
+            else if(Current_GenericGamInfo.UseHandlerSteamIds)//get custom handler value if Game.UseHandlerSteamIds
             {
                 steamID = Current_GenericGamInfo.PlayerSteamIDs[playerIndex];
             }

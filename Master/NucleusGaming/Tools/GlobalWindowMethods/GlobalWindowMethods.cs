@@ -1047,7 +1047,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
 
         private static void RunRestartInstanceThread(PlayerInfo p, List<PlayerInfo> players, Process quitproc)
         {
-            if(RestartThreadIsRunning)
+            if (RestartThreadIsRunning)
             {
                 return;
             }
@@ -1079,9 +1079,9 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 return;
             }
 
-            if(RestartThread != null)
+            if (RestartThread != null)
             {
-                if(!RestartThread.IsAlive)
+                if (!RestartThread.IsAlive)
                 {
                     RestartThreadIsRunning = false;
                     RestartThread = null;

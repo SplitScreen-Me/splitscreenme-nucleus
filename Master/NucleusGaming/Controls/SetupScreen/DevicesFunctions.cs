@@ -319,7 +319,6 @@ namespace Nucleus.Gaming.Controls.SetupScreen
                                 else
                                 {
                                     //fallback to the press button method if no device hid path is available
-                                    ;
                                 }
                             }
                             else
