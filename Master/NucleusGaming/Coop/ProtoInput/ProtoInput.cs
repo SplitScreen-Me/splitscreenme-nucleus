@@ -49,6 +49,7 @@ namespace Nucleus.Gaming.Coop.ProtoInput
             public uint MouseWheelFilterID = (uint)ProtoMessageFilterIDs.MouseWheelFilterID;
             public uint MouseButtonFilterID = (uint)ProtoMessageFilterIDs.MouseButtonFilterID;
             public uint KeyboardButtonFilterID = (uint)ProtoMessageFilterIDs.KeyboardButtonFilterID;
+            public uint PointerMessageTranslatorID = (uint)ProtoMessageFilterIDs.PointerMessageTranslatorID;
         }
 
         public readonly ExposedValues Values = new ExposedValues();
@@ -91,7 +92,8 @@ namespace Nucleus.Gaming.Coop.ProtoInput
             WindowActivateAppFilterID,
             MouseWheelFilterID,
             MouseButtonFilterID,
-            KeyboardButtonFilterID
+            KeyboardButtonFilterID,
+            PointerMessageTranslatorID
         };
 
         private static class ProtoInput32
@@ -253,9 +255,6 @@ namespace Nucleus.Gaming.Coop.ProtoInput
 
             [DllImport("ProtoInputLoader32.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
             public static extern void SetRawInputBypass(uint instanceHandle, bool enabled);
-
-            [DllImport("ProtoInputLoader32.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
-            public static extern void SetPointerInMouse(uint instanceHandle, bool enabled);
 
             [DllImport("ProtoInputLoader32.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
             public static extern void SetSendMessagesToSubWindows(uint instanceHandle, bool enabled);
@@ -438,9 +437,6 @@ namespace Nucleus.Gaming.Coop.ProtoInput
 
             [DllImport("ProtoInputLoader64.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
             public static extern void SetRawInputBypass(uint instanceHandle, bool enabled);
-
-            [DllImport("ProtoInputLoader64.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
-            public static extern void SetPointerInMouse(uint instanceHandle, bool enabled);
 
             [DllImport("ProtoInputLoader64.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl)]
             public static extern void SetSendMessagesToSubWindows(uint instanceHandle, bool enabled);
@@ -1181,18 +1177,6 @@ namespace Nucleus.Gaming.Coop.ProtoInput
                 ProtoInput64.SetRawInputBypass(instanceHandle, enable);
             }
         }
-
-        public void SetPointerInMouse(uint instanceHandle, bool enable)
-        {
-            if (IntPtr.Size == 4)
-            {
-                ProtoInput32.SetPointerInMouse(instanceHandle, enable);
-            }
-            else
-            {
-                ProtoInput64.SetPointerInMouse(instanceHandle, enable);
-            }
-        } //SendMessagesToSubWindows
 
         public void SetSendMessagesToSubWindows(uint instanceHandle, bool enable)
         {
