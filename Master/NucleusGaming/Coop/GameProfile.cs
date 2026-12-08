@@ -41,6 +41,7 @@ namespace Nucleus.Gaming.Coop
 
         public static Action OnReset;
         public static Action OnUseXinputIndexAssignMethodChanged;
+        public static Action OnProfileAssignOnButtonPressChanged;
         public static Action OnReadyAutoPlayTrigger;
 
         public static int TotalAssignedPlayers;//K&m player will count as one only if 2 devices(keyboard & mouse) do share the same bounds.
@@ -260,6 +261,21 @@ namespace Nucleus.Gaming.Coop
                     useXinputIndex = value;
                     OnUseXinputIndexAssignMethodChanged?.Invoke();
                 }          
+            }
+        }
+
+        private static bool profileAssignOnButtonPress;
+        public static bool ProfileAssignOnButtonPress
+        {
+            get => ProfileAssignOnButtonPress;
+
+            set
+            {
+                if (value != profileAssignOnButtonPress)
+                {
+                    profileAssignOnButtonPress = value;
+                    OnProfileAssignOnButtonPressChanged?.Invoke();
+                }
             }
         }
 
