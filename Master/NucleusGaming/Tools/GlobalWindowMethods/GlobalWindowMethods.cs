@@ -446,7 +446,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             }
         }
 
-      
+
 
         [DllImport("user32.dll", SetLastError = true)]
         public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
@@ -1004,7 +1004,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
 
                 handlerInstance.Log("Relaunch Process Search");
                 p.ProcessData.AssignProcess(handlerInstance.processsearch(p, p.PlayerID, true));
-                
+
                 if (p.ProcessData != null)
                 {
                     handlerInstance.processorpriority(p, p.PlayerID);
@@ -1037,10 +1037,10 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 {
                     LockInputRuntime.Lock(handlerInstance.CurrentGameInfo.LockInputSuspendsExplorer, handlerInstance.CurrentGameInfo.ProtoInput.FreezeExternalInputWhenInputNotLocked, handlerInstance.CurrentGameInfo?.ProtoInput);
                 }
-                    
+
             }
 
-            Dispatcher.CurrentDispatcher?.BeginInvokeShutdown(DispatcherPriority.Background);
+            CloseRestartThread();
         }
 
         private static Thread RestartThread;
@@ -1063,6 +1063,11 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             RestartThread.Start();
 
             RestartThreadIsRunning = true;
+        }
+
+        public static void CloseRestartThread()
+        {
+            Dispatcher.CurrentDispatcher?.BeginInvokeShutdown(DispatcherPriority.Background);
         }
 
         public static void UpdateAndRefreshGameWindows(double delayMS, bool refresh)
@@ -1122,7 +1127,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 {
                     if (data.Process.HasExited)
                     {
-                        if ((handlerInstance.CurrentGameInfo.CanRestartInstances || handlerInstance.CurrentGameInfo.MetaInfo.TryRestartOnGameCrash)  || handlerInstance.CurrentGameInfo.GameReLaunchByItself)
+                        if ((handlerInstance.CurrentGameInfo.CanRestartInstances || handlerInstance.CurrentGameInfo.MetaInfo.TryRestartOnGameCrash) || handlerInstance.CurrentGameInfo.GameReLaunchByItself)
                         {
                             if (!RestartThreadIsRunning && !handlerInstance.processingExit)
                             {
@@ -1461,14 +1466,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                                 {
                                     if (p.GotGame)
                                     {
-                                        if ((handlerInstance.CurrentGameInfo.CanRestartInstances || handlerInstance.CurrentGameInfo.MetaInfo.TryRestartOnGameCrash) || handlerInstance.CurrentGameInfo.GameReLaunchByItself)
-                                        {
-                                            if (!RestartThreadIsRunning && !handlerInstance.processingExit)
-                                            {
-                                                RunRestartInstanceThread(p, players, data.Process);
-                                            }
-                                        }
-                                        else handlerInstance.exited++;
+                                        handlerInstance.exited++;
                                     }
                                     else
                                     {
