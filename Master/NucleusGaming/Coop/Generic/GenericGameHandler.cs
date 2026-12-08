@@ -395,7 +395,7 @@ namespace Nucleus.Gaming
                         Log($"Find process by window title attempt {counter}");
 
                         counter++;
-             
+
                         Thread.Sleep(1000);
 
                         if (processingExit)
@@ -445,13 +445,13 @@ namespace Nucleus.Gaming
                     }
                 }
 
-                if(!found)
+                if (!found)
                 {
                     //Is it worth to force process picker instead?
                     Log($"Unable to find process by window title after {counter} attempts, stopping handler setup.");
                     Globals.MainOSD.Show(1200, $"*@{OSDHighlightColors.Info}|{$"Unable to find process by window title after {counter} attempts"}@*");
                     Thread.Sleep(1250);
-                    End(false); 
+                    End(false);
                 }
 
                 Thread.Sleep(10000);
@@ -990,7 +990,7 @@ namespace Nucleus.Gaming
                                     Log($"Pausing for {gen.PauseCMDBatchBefore} seconds");
                                     scriptContent.AppendLine($" timeout / t {gen.PauseCMDBatchBefore} / nobreak > nul");
                                     Thread.Sleep(TimeSpan.FromSeconds(gen.PauseCMDBatchBefore));
-                                    
+
                                     if (processingExit)
                                     {
                                         return false;
@@ -1176,7 +1176,7 @@ namespace Nucleus.Gaming
                             {
                                 Log($"Pausing for {gen.PauseCMDBatchAfter} seconds");
                                 Thread.Sleep(TimeSpan.FromSeconds(gen.PauseCMDBatchAfter));
-                                
+
                                 if (processingExit)
                                 {
                                     return false;
@@ -1588,7 +1588,7 @@ namespace Nucleus.Gaming
             IsRunning = true;
 
             GlobalWindowMethods.RestartThreadIsRunning = true; //block remote calls
-            
+
             if (!App_Misc.IgnoreInputLockReminder)
             {
                 MessageBox.Show("Some handlers will require you to press the End key to lock input. Remember to unlock input by pressing End again when you finish playing. You can disable this message in the Settings. ", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly, false);
@@ -1747,7 +1747,7 @@ namespace Nucleus.Gaming
                 string line;
 
                 StreamReader file = new StreamReader(Path.Combine(GameManager.Instance.GetJsScriptsPath(), JsFilename));
-                
+
                 while ((line = file.ReadLine()) != null)
                 {
                     Log(line);
@@ -3815,6 +3815,8 @@ namespace Nucleus.Gaming
             GamepadNavigation.StartUINavigation();
 
             GlobalWindowMethods.ResetBools();
+
+            GlobalWindowMethods.CloseRestartThread();
 
             if (splitForms?.Count > 0)
             {

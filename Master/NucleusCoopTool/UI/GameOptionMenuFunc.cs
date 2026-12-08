@@ -22,7 +22,7 @@ namespace Nucleus.Coop.UI
     public static class GameOptionMenuFunc
     {
         private static GameControl menuCurrentControl;
-        private static  UserGameInfo menuCurrentGameInfo;
+        private static UserGameInfo menuCurrentGameInfo;
 
         public static void GameOptionMenu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
@@ -45,7 +45,7 @@ namespace Nucleus.Coop.UI
                 if (c is Label)
                 {
                     if (c.Text == "No games")
-                    {                    
+                    {
                         for (int i = 0; i < gameOptionMenu.Items.Count; i++)
                         {
                             gameOptionMenu.Items[i].Visible = false;
@@ -84,7 +84,7 @@ namespace Nucleus.Coop.UI
                 gameOptionMenu.Items["gameNameMenuItem"].ImageAlign = ContentAlignment.MiddleCenter;
                 gameOptionMenu.Items["gameNameMenuItem"].ImageScaling = ToolStripItemImageScaling.SizeToFit;
                 gameOptionMenu.Items["gameNameMenuItem"].Image = menuCurrentGameInfo.Icon;
-                
+
 
                 //Set always visible items click event manually
                 gameOptionMenu.Items["removeGameMenuItem"].Click -= RemoveGameMenuItem_Click;
@@ -107,11 +107,11 @@ namespace Nucleus.Coop.UI
                 gameOptionMenu.Items["notesMenuItem"].Click += NotesMenuItem_Click;
 
                 gameOptionMenu.Items["openOrigExePathMenuItem"].Click -= OpenOrigExePathMenuItem_Click;
-                gameOptionMenu.Items["openOrigExePathMenuItem"].Click += OpenOrigExePathMenuItem_Click; 
+                gameOptionMenu.Items["openOrigExePathMenuItem"].Click += OpenOrigExePathMenuItem_Click;
                 //
 
                 if (string.IsNullOrEmpty(menuCurrentGameInfo?.GameGuid) || menuCurrentGameInfo == null)
-                {                  
+                {
                     for (int i = 1; i < gameOptionMenu.Items.Count; i++)
                     {
                         gameOptionMenu.Items[i].Visible = false;
@@ -581,12 +581,12 @@ namespace Nucleus.Coop.UI
                             gameOptionMenu.Items["detailsMenuItem"].Click += DetailsToolStripMenuItem_Click;
 
                             gameOptionMenu.Items["notesMenuItem"].Visible = (!isButton && Core_Interface.Current_UserGameInfo != menuCurrentGameInfo) || !UI_Interface.SetupPanel.Visible;
-                            gameOptionMenu.Items["menuSeparator1"].Visible = (!isButton && Core_Interface.Current_UserGameInfo != menuCurrentGameInfo) || !UI_Interface.SetupPanel.Visible;  
+                            gameOptionMenu.Items["menuSeparator1"].Visible = (!isButton && Core_Interface.Current_UserGameInfo != menuCurrentGameInfo) || !UI_Interface.SetupPanel.Visible;
                         }
 
                         if (i == gameOptionMenu.Items.IndexOf(gameOptionMenu.Items["tryRestartMenuItem"]))
                         {
-                            if(menuCurrentGameInfo.HandlerInfo.GenericGameInfo.CanRestartInstances)
+                            if (menuCurrentGameInfo.HandlerInfo.GenericGameInfo.CanRestartInstances)
                             {
                                 gameOptionMenu.Items["tryRestartMenuItem"].Visible = false;
                                 continue;
@@ -666,8 +666,8 @@ namespace Nucleus.Coop.UI
         public static void GameOptionMenu_Opened(object sender, EventArgs e)
         {
             ContextMenuStrip gameOptionMenu = sender as ContextMenuStrip;
-            if(Theme_Settings.WindowRoundedCorners)
-            FormGraphicsUtil.CreateRoundedControlRegion(gameOptionMenu, 2, 2, gameOptionMenu.Width - 1, gameOptionMenu.Height, 20, 20);
+            if (Theme_Settings.WindowRoundedCorners)
+                FormGraphicsUtil.CreateRoundedControlRegion(gameOptionMenu, 2, 2, gameOptionMenu.Width - 1, gameOptionMenu.Height, 20, 20);
         }
 
         public static void GameOptionMenu_Closing(object sender, ToolStripDropDownClosingEventArgs e)
@@ -707,8 +707,8 @@ namespace Nucleus.Coop.UI
                 if (Directory.Exists(path))
                 {
                     DialogResult dialogResult2 = MessageBox.Show("In case of doubts, do want to send it to the trash bin so you can restore it eventually?", "Delete for good?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    
-                    if(dialogResult2 == DialogResult.Yes)
+
+                    if (dialogResult2 == DialogResult.Yes)
                     {
                         FileUtil.SendToRecycleBin(path);
                     }
@@ -950,8 +950,8 @@ namespace Nucleus.Coop.UI
 
             if (menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex)
             {
-                menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex = false;           
-                useAPIIndexMenuItem.Image = ImageCache.GetImage(Globals.ThemeFolder + "unlocked.png");              
+                menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex = false;
+                useAPIIndexMenuItem.Image = ImageCache.GetImage(Globals.ThemeFolder + "unlocked.png");
             }
             else
             {
@@ -987,12 +987,14 @@ namespace Nucleus.Coop.UI
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress = false;
                 useGamepadButtonPress.Image = ImageCache.GetImage(Globals.ThemeFolder + "unlocked.png");
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress = false;
+                GameProfile.ProfileAssignOnButtonPress = false;
             }
             else
             {
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress = true;
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex = false;
                 useGamepadButtonPress.Image = ImageCache.GetImage(Globals.ThemeFolder + "locked.png");
+                GameProfile.ProfileAssignOnButtonPress = true;
             }
 
             if (Core_Interface.CurrentMenuUserGameInfo == Core_Interface.Current_UserGameInfo)
@@ -1003,6 +1005,10 @@ namespace Nucleus.Coop.UI
                     //GameProfile.Instance?.LoadGameProfile(GameProfile.CurrentProfileId);
                     UI_Interface.ProfilesList.Update_Reload();
                 }
+                else
+                {
+                    GameProfile.Instance?.Reset();
+                }
 
                 if (Core_Interface.StepsList != null)
                 {
@@ -1010,7 +1016,7 @@ namespace Nucleus.Coop.UI
                 }
 
                 //Use GameProfile.UseXinputIndex action to reset the profile/setup screen
-                GameProfile.UseXinputIndex = menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex;
+                //GameProfile.UseXinputIndex = menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex;
             }
         }
 
@@ -1088,7 +1094,7 @@ namespace Nucleus.Coop.UI
                 else
                 {
                     menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.CheckUpdate = true;
-                    _ = menuCurrentGameInfo.CheckUpdateAsyncUserCall(Http_Client.HubConnected ? HubResponse.Success : HubResponse.Error);         
+                    _ = menuCurrentGameInfo.CheckUpdateAsyncUserCall(Http_Client.HubConnected ? HubResponse.Success : HubResponse.Error);
                 }
             });
         }
@@ -1097,6 +1103,6 @@ namespace Nucleus.Coop.UI
         {
             ToolStripComboBox cb = sender as ToolStripComboBox;
             menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.SteamLanguage = cb.Text;
-        }       
+        }
     }
 }
