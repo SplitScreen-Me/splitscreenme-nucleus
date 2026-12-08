@@ -983,7 +983,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                     if (!handlerInstance.MutexKill())
                     {
                         handlerInstance.Log("Relaunch aborted before mutexkill");
-                        handlerInstance.exited++;
+                        handlerInstance.exited++;                      
                         return; //exit
                     }
 
@@ -1040,7 +1040,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                     
             }
 
-            Dispatcher.CurrentDispatcher?.BeginInvokeShutdown(DispatcherPriority.Background);
+            CloseRestartThread();
         }
 
         private static Thread RestartThread;
@@ -1063,6 +1063,11 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             RestartThread.Start();
 
             RestartThreadIsRunning = true;
+        }
+
+        public static void CloseRestartThread()
+        {
+            Dispatcher.CurrentDispatcher?.BeginInvokeShutdown(DispatcherPriority.Background);
         }
 
         public static void UpdateAndRefreshGameWindows(double delayMS, bool refresh)

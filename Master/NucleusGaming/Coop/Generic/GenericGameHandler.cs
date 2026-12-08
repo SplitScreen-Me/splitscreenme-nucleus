@@ -3816,6 +3816,8 @@ namespace Nucleus.Gaming
 
             GlobalWindowMethods.ResetBools();
 
+            GlobalWindowMethods.CloseRestartThread();
+
             if (splitForms?.Count > 0)
             {
                 foreach (WPFDiv backgroundForm in splitForms)

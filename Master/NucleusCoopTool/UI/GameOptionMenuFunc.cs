@@ -987,12 +987,14 @@ namespace Nucleus.Coop.UI
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress = false;
                 useGamepadButtonPress.Image = ImageCache.GetImage(Globals.ThemeFolder + "unlocked.png");
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress = false;
+                GameProfile.ProfileAssignOnButtonPress = false;
             }
             else
             {
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.ProfileAssignGamepadByButonPress = true;
                 menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex = false;
                 useGamepadButtonPress.Image = ImageCache.GetImage(Globals.ThemeFolder + "locked.png");
+                GameProfile.ProfileAssignOnButtonPress = true;
             }
 
             if (Core_Interface.CurrentMenuUserGameInfo == Core_Interface.Current_UserGameInfo)
@@ -1003,6 +1005,10 @@ namespace Nucleus.Coop.UI
                     //GameProfile.Instance?.LoadGameProfile(GameProfile.CurrentProfileId);
                     UI_Interface.ProfilesList.Update_Reload();
                 }
+                else
+                {
+                    GameProfile.Instance?.Reset();
+                }
 
                 if (Core_Interface.StepsList != null)
                 {
@@ -1010,7 +1016,7 @@ namespace Nucleus.Coop.UI
                 }
 
                 //Use GameProfile.UseXinputIndex action to reset the profile/setup screen
-                GameProfile.UseXinputIndex = menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex;
+                //GameProfile.UseXinputIndex = menuCurrentGameInfo.HandlerInfo.GenericGameInfo.MetaInfo.UseApiIndex;
             }
         }
 
