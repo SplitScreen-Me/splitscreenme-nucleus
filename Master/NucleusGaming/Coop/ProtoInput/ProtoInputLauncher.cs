@@ -268,7 +268,7 @@ namespace Nucleus.Gaming.Coop.ProtoInput
 
             if (gen.ProtoInput.GetCursorInfoHook)
             {
-                ProtoInput.protoInput.InstallHook(instanceHandle, ProtoInput.ProtoHookIDs.GetCursorInfoID);
+                ProtoInput.protoInput.InstallHook(instanceHandle, ProtoInput.ProtoHookIDs.GetCursorInfoHookID);
             }
 
             if (gen.ProtoInput.SetWindowsHookHook)
