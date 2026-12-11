@@ -37,7 +37,7 @@ namespace Nucleus.Gaming.Coop.ProtoInput
             public uint MoveWindowHookID = (uint)ProtoHookIDs.MoveWindowHookID;
             public uint AdjustWindowRectHookID = (uint)ProtoHookIDs.AdjustWindowRectHookID;
             public uint RemoveBorderHookID = (uint)ProtoHookIDs.RemoveBorderHookID;
-            public uint GetCursorInfoID = (uint)ProtoHookIDs.RemoveBorderHookID;
+            public uint GetCursorInfoHookID = (uint)ProtoHookIDs.GetCursorInfoHookID;
             public uint SetWindowsHookHookID = (uint)ProtoHookIDs.SetWindowsHookHookID;
             public uint GetRawInputBufferHookID = (uint)ProtoHookIDs.GetRawInputBufferHookID;
 
@@ -78,7 +78,7 @@ namespace Nucleus.Gaming.Coop.ProtoInput
             MoveWindowHookID,
             AdjustWindowRectHookID,
             RemoveBorderHookID,
-            GetCursorInfoID,
+            GetCursorInfoHookID,
             SetWindowsHookHookID,
             GetRawInputBufferHookID
         };
