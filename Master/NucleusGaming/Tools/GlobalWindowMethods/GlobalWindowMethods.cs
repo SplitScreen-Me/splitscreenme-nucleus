@@ -78,7 +78,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             canSwitchLayout = true;
         }
 
-        public static bool RestartThreadIsRunning = false;
+        public static volatile bool RestartThreadIsRunning = false;
+        private static volatile bool RestartThreadCancel = false;
 
         public static void ResetWindows(ProcessData processData, int x, int y, int w, int h, int i)
         {
@@ -936,6 +937,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             if (handlerInstance.CurrentGameInfo.GameReLaunchByItself) //Battlefield 1942 and Vietnam restarts process each map load
             {
                 Thread.Sleep(1000);
+                if (RestartThreadCancel) return; //nucleus shutdown
+
                 bool relock = LockInputRuntime.IsLocked;
 
                 if (relock)
@@ -957,6 +960,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 handlerInstance.ReHook(p);
 
                 Thread.Sleep(1000);
+                if (RestartThreadCancel) return; //nucleus shutdown
 
                 ChangeGameWindow(p.ProcessData.Process, handlerInstance.profile.DevicesList, p.PlayerID);
 
@@ -967,7 +971,9 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
             else if ((handlerInstance.CurrentGameInfo.CanRestartInstances || handlerInstance.CurrentGameInfo.MetaInfo.TryRestartOnGameCrash) || handlerInstance.CurrentGameInfo.MetaInfo.TryRestartOnGameCrash)
             {
                 handlerInstance.Log("Process Lost... Attempting Restart");
+
                 Thread.Sleep(1000);
+                if (RestartThreadCancel) return; //nucleus shutdown
 
                 bool relock = LockInputRuntime.IsLocked;
 
@@ -989,6 +995,9 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
 
                     handlerInstance.Log("Relaunch killed mutex on previous instance");
                     Thread.Sleep(1000);
+
+                    if (RestartThreadCancel) return; //nucleus shutdown
+
                 }
 
                 if (!handlerInstance.LaunchGame(p, p.PlayerID, true))
@@ -1001,6 +1010,7 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 handlerInstance.Log("Relaunch started game");
 
                 Thread.Sleep(1000);
+                if (RestartThreadCancel) return;
 
                 handlerInstance.Log("Relaunch Process Search");
                 p.ProcessData.AssignProcess(handlerInstance.processsearch(p, p.PlayerID, true));
@@ -1011,6 +1021,8 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                     handlerInstance.Log("Relaunch ProcessorPriority set");
                     Thread.Sleep(1000);
 
+                    if (RestartThreadCancel) return; //nucleus shutdown
+
                     if (!handlerInstance.hookinstance(p, p.PlayerID))
                     {
                         handlerInstance.Log("Relaunch aborted before hooking");
@@ -1019,7 +1031,9 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                     }
 
                     handlerInstance.Log("Relaunch Hooked Instance");
+
                     Thread.Sleep(1000);
+                    if (RestartThreadCancel) return; //nucleus shutdown
 
                     handlerInstance.MutexKill();
                     handlerInstance.Log("Relaunch killed mutex");
@@ -1040,10 +1054,10 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
 
             }
 
-            CloseRestartThread();
+            return;
         }
 
-        private static Thread RestartThread;
+        private static volatile Thread RestartThread;
 
         private static void RunRestartInstanceThread(PlayerInfo p, List<PlayerInfo> players, Process quitproc)
         {
@@ -1052,22 +1066,28 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 return;
             }
 
-            RestartThread = new Thread(delegate ()
+            RestartThreadIsRunning = true;
+
+            RestartThread = new Thread(() =>
             {
-                RestartInstanceThread(p, players, quitproc);
-                System.Windows.Threading.Dispatcher.Run();
+                try
+                {
+                    RestartInstanceThread(p, players, quitproc);
+                }
+                finally
+                {
+                    RestartThreadIsRunning = false;
+                }
             });
 
             RestartThread.IsBackground = true;
             RestartThread.SetApartmentState(ApartmentState.STA);
             RestartThread.Start();
-
-            RestartThreadIsRunning = true;
         }
 
         public static void CloseRestartThread()
         {
-            Dispatcher.CurrentDispatcher?.BeginInvokeShutdown(DispatcherPriority.Background);
+            RestartThreadCancel = true; //nucleus shutdown
         }
 
         public static void UpdateAndRefreshGameWindows(double delayMS, bool refresh)
@@ -1079,14 +1099,14 @@ namespace Nucleus.Gaming.Tools.GlobalWindowMethods
                 return;
             }
 
-            if (RestartThread != null)
-            {
-                if (!RestartThread.IsAlive)
-                {
-                    RestartThreadIsRunning = false;
-                    RestartThread = null;
-                }
-            }
+         //   if (RestartThread != null)
+         //   {
+         //       if (!RestartThread.IsAlive)
+         //       {
+         //           RestartThreadIsRunning = false;
+         //           RestartThread = null;
+         //       }
+         //   }
 
             handlerInstance.exited = 0;
 
