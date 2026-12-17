@@ -176,12 +176,16 @@ namespace Nucleus.Gaming.Controls.SetupScreen
                 //Using OpenXinput with more than 4 players means we can use more than 4 xinput controllers
                 if ((g.Hook.XInputEnabled && !g.Hook.XInputReroute && !g.ProtoInput.DinputDeviceHook) || g.ProtoInput.XinputHook)
                 {
+
                     changed = CheckConnectedGamepads();
 
-                    int numControllers = g.ProtoInput.UseOpenXinput ? 32 : 4;//TODO: Big bug here!!if g.ProtoInput.UseOpenXinput is true the ui gamepads won't appears until screen is refreshed (why?)
+                    bool useOpenXinput = g.ProtoInput.UseOpenXinput;
+
+                    int numControllers = useOpenXinput ? 32 : 4;//TODO: Big bug here!!if g.ProtoInput.UseOpenXinput is true the ui gamepads won't appears until screen is refreshed (why?)
+                    
                     for (int i = 0; i < numControllers; i++)
                     {
-                        OpenXinputController c = new OpenXinputController(true, (uint)i);//
+                        OpenXinputController c = new OpenXinputController(useOpenXinput, (uint)i);//
 
                         if (!c.IsConnected)
                         {
